@@ -1,0 +1,33 @@
+@import url("../vendor/normalize.css");
+@import url("../vendor/fonts.css");
+
+@import url("../blocks/page.css");
+@import url("../blocks/header.css");
+@import url("../blocks/content.css");
+@import url("../blocks/footer.css");
+@import url("../blocks/profile.css");
+@import url("../blocks/cards.css");
+@import url("../blocks/card.css");
+@import url("../blocks/popup.css");
+
+.popup__error {
+  color: red;
+  font-size: 12px;
+  visibility: hidden;
+  margin-top: 5px;
+  min-height: 15px;
+}
+
+.popup__error_visible {
+  visibility: visible;
+}
+
+.popup__input_type_error {
+  border-bottom: 1px solid red;
+}
+
+.popup__button_disabled {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
