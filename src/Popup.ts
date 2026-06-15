@@ -6,11 +6,11 @@ export class Popup {
   }
 
   public open(): void {
-    this.popupElement.classList.add("popup_opened");
+    this.popupElement.classList.add("popup_is-opened");
   }
 
   public close(): void {
-    this.popupElement.classList.remove("popup_opened");
+    this.popupElement.classList.remove("popup_is-opened");
   }
 
   private handleEscClose(evt: KeyboardEvent): void {
@@ -38,7 +38,7 @@ export class Popup {
     });
 
     document.addEventListener("keydown", (evt: KeyboardEvent) => {
-      if (this.popupElement.classList.contains("popup_opened")) {
+      if (this.popupElement.classList.contains("popup_is-opened")) {
         this.handleEscClose(evt);
       }
     });

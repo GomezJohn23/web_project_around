@@ -3,10 +3,10 @@ export class Popup {
         this.popupElement = document.querySelector(popupSelector);
     }
     open() {
-        this.popupElement.classList.add("popup_opened");
+        this.popupElement.classList.add("popup_is-opened");
     }
     close() {
-        this.popupElement.classList.remove("popup_opened");
+        this.popupElement.classList.remove("popup_is-opened");
     }
     handleEscClose(evt) {
         if (evt.key === "Escape") {
@@ -25,7 +25,7 @@ export class Popup {
             }
         });
         document.addEventListener("keydown", (evt) => {
-            if (this.popupElement.classList.contains("popup_opened")) {
+            if (this.popupElement.classList.contains("popup_is-opened")) {
                 this.handleEscClose(evt);
             }
         });

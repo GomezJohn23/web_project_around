@@ -1,4 +1,4 @@
-import { FormConfig } from "./utils/constants";
+import { FormConfig } from "./utils/constants.js";
 
 export class FormValidator {
   private config: FormConfig;

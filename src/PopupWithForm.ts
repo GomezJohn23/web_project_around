@@ -1,4 +1,4 @@
-import { Popup } from "./Popup";
+import { Popup } from "./Popup.js";
 
 type FormSubmitCallback = (data: Record<string, string>) => void;
 

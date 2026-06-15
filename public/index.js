@@ -1,10 +1,10 @@
-import { Card } from "./Card";
-import { Section } from "./Section";
-import { FormValidator } from "./FormValidator";
-import { defaultFormConfig } from "./utils/constants";
-import { PopupWithImage } from "./PopupWithImage";
-import { PopupWithForm } from "./PopupWithForm";
-import { UserInfo } from "./UserInfo";
+import { Card } from "./Card.js";
+import { Section } from "./Section.js";
+import { FormValidator } from "./FormValidator.js";
+import { defaultFormConfig } from "./utils/constants.js";
+import { PopupWithImage } from "./PopupWithImage.js";
+import { PopupWithForm } from "./PopupWithForm.js";
+import { UserInfo } from "./UserInfo.js";
 const initialCards = [
     {
         name: "Valle de Yosemite",
