@@ -1,31 +1,35 @@
-interface UserData {
-  nameSelector: string;
-  jobSelector: string;
-}
+import { UserInfoData } from "./types.js";
 
-interface UserInfoData {
-  name: string;
-  job: string;
+interface UserSelectors {
+  nameSelector: string;
+  aboutSelector: string;
+  avatarSelector: string;
 }
 
 export class UserInfo {
   private nameElement: HTMLElement;
-  private jobElement: HTMLElement;
+  private aboutElement: HTMLElement;
+  private avatarElement: HTMLImageElement;
 
-  constructor(selectors: UserData) {
+  constructor(selectors: UserSelectors) {
     this.nameElement = document.querySelector(selectors.nameSelector) as HTMLElement;
-    this.jobElement = document.querySelector(selectors.jobSelector) as HTMLElement;
+    this.aboutElement = document.querySelector(selectors.aboutSelector) as HTMLElement;
+    this.avatarElement = document.querySelector(
+      selectors.avatarSelector
+    ) as HTMLImageElement;
   }
 
   public getUserInfo(): UserInfoData {
     return {
       name: this.nameElement.textContent || "",
-      job: this.jobElement.textContent || "",
+      about: this.aboutElement.textContent || "",
+      avatar: this.avatarElement.src || "",
     };
   }
 
   public setUserInfo(data: UserInfoData): void {
     this.nameElement.textContent = data.name;
-    this.jobElement.textContent = data.job;
+    this.aboutElement.textContent = data.about;
+    this.avatarElement.src = data.avatar;
   }
 }

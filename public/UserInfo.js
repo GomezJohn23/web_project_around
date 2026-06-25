@@ -1,16 +1,19 @@
 export class UserInfo {
     constructor(selectors) {
         this.nameElement = document.querySelector(selectors.nameSelector);
-        this.jobElement = document.querySelector(selectors.jobSelector);
+        this.aboutElement = document.querySelector(selectors.aboutSelector);
+        this.avatarElement = document.querySelector(selectors.avatarSelector);
     }
     getUserInfo() {
         return {
             name: this.nameElement.textContent || "",
-            job: this.jobElement.textContent || "",
+            about: this.aboutElement.textContent || "",
+            avatar: this.avatarElement.src || "",
         };
     }
     setUserInfo(data) {
         this.nameElement.textContent = data.name;
-        this.jobElement.textContent = data.job;
+        this.aboutElement.textContent = data.about;
+        this.avatarElement.src = data.avatar;
     }
 }

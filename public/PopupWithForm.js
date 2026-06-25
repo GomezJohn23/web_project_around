@@ -1,9 +1,12 @@
 import { Popup } from "./Popup.js";
 export class PopupWithForm extends Popup {
-    constructor(popupSelector, handleSubmit) {
+    constructor(popupSelector, handleSubmit, loadingText) {
         super(popupSelector);
         this.formElement = this.popupElement.querySelector(".popup__form");
+        this.submitButton = this.formElement.querySelector(".popup__button");
         this.handleSubmit = handleSubmit;
+        this.defaultButtonText = this.submitButton.textContent || "";
+        this.loadingText = loadingText;
     }
     getInputValues() {
         const inputList = Array.from(this.formElement.querySelectorAll(".popup__input"));
@@ -15,14 +18,22 @@ export class PopupWithForm extends Popup {
     }
     setEventListeners() {
         super.setEventListeners();
-        this.formElement.addEventListener("submit", (evt) => {
+        this.formElement.addEventListener("submit", async (evt) => {
             evt.preventDefault();
-            this.handleSubmit(this.getInputValues());
-            this.close();
+            this.submitButton.textContent = this.loadingText;
+            this.submitButton.disabled = true;
+            try {
+                await this.handleSubmit(this.getInputValues());
+                this.close();
+            }
+            finally {
+                this.submitButton.textContent = this.defaultButtonText;
+            }
         });
     }
     close() {
         this.formElement.reset();
+        this.submitButton.textContent = this.defaultButtonText;
         super.close();
     }
 }

@@ -5,3 +5,10 @@ export const defaultFormConfig = {
     inputErrorClass: "popup__input_type_error",
     errorClass: "popup__error_visible",
 };
+export const apiConfig = {
+    baseUrl: "https://around-api.es.tripleten-services.com/v1",
+    headers: {
+        authorization: "0c97b280-d67a-4da9-9e86-675845ae2131",
+        "Content-Type": "application/json",
+    },
+};
